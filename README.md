@@ -22,6 +22,19 @@ Kevyt web-käyttöliittymä ja välityspalvelin Renyyn (Pirkanmaan Jätehuolto) 
 Lyhyet käyttöohjeet: [Suomi](README.fi.md) · [English](README.en.md) · [Svenska](README.sv.md) · [Українська](README.uk.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-Hans.md) · [Eesti](README.et.md).
 README-painike avaa käyttöliittymän kielen mukaisen lyhyen ohjeen.
 
+## Oma jätehuolto -palvelun muutos 15.1.2027
+
+Pirkanmaan Jätehuollon ilmoituksen mukaan **Oma jätehuolto -palvelun käyttö päättyy 15.1.2027**:
+
+> Verkkopalvelumme uudistuvat ja Oma jätehuolto -palvelun käyttö päättyy 15.1.2027.
+> Jatkossa löydät asiointipalvelumme osoitteesta [oma.renyy.fi](https://oma.renyy.fi/).
+
+Renyyt käyttää nykyistä Oma jätehuolto -palvelua. Uudistuksen vaikutusta Renyytin
+toimintaan ei ole vielä selvitetty, eikä yhteensopivuutta uuden palvelun kanssa
+ole varmistettu. Uusi asiointipalvelu voi myös tehdä renyyt.fi-palvelusta
+tarpeettoman. Projektin jatkokehityksen tarve arvioidaan muutoksen perusteella;
+avoin työlista on koottu [ROADMAPiin](https://github.com/janilahti/renyyt/blob/main/ROADMAP.md#open-worklist).
+
 ## Pikakäynnistys
 
 Tarvitset Python 3.8:n tai uudemman. Peruskäyttö ei tarvitse ulkoisia Python-paketteja eikä Node.js:ää.

@@ -1,8 +1,72 @@
 # Renyyt development plan
 
-Status reviewed for the explicitly requested 1.0.2 release (2026-10-22). Keep changes small and reviewable;
-maintain green CI before adding features. The GitHub baseline was 0.8.0; this release is 1.0.2.
+The current source version is 1.0.2; the GitHub baseline was 0.8.0.
+Keep changes small and reviewable, and maintain green CI before adding features.
 Future version bumps default to patch-only unless explicitly decided otherwise.
+
+## Open worklist
+
+This is the single list of pending work, including items previously recorded in
+conversation notes. The sections below retain completed work and architectural
+context. Listing a proposal here does not mean that it is already implemented.
+
+**Upstream service change:** Pirkanmaan Jätehuolto has announced that the current
+Oma jätehuolto service will end on **15 January 2027**, with customer services
+moving to <https://oma.renyy.fi/>. See the [README notice](README.md#oma-jätehuolto--palvelun-muutos-1512027).
+Assess the new service's capabilities, Renyyt's compatibility and the continued
+need for renyyt.fi before prioritising further investment in this backlog.
+The new service may make renyyt.fi unnecessary; compatibility and continued
+operation have not been established.
+
+1. [ ] **Clarify the “Astiat” menu label.** Consider “Järjestele” or another name
+   that accurately describes the bin visibility settings. Update all nine UI
+   languages, guides and affected tests when the wording is chosen.
+2. [ ] **Clarify the “Asenna” menu label.** Use a short multiword label that makes
+   installing the application or adding it to the home screen understandable.
+   Update translations, guides and tests together.
+3. [ ] **Clarify the “HTTP-kutsu” menu label.** Spell out the purpose more clearly,
+   accounting for HTTP/curl examples, embed links and browser-only JSON import.
+   Update translations, guides and tests together.
+4. [ ] **SEO, GEO, AEO, LLMO and AIO.** Assess relevant improvements, plan and
+   implement them, and evaluate and implement new features that support them.
+   Prioritise this work in light of the upstream service change.
+5. [ ] **Review and merge the GHCR statistics retry fix — [PR #35](https://github.com/janilahti/renyyt/pull/35).**
+   The proposed fix retries a temporary public package-page failure once after
+   20 seconds and retains validation and failure reporting. It remains a pending
+   PR, not a feature already merged into main.
+6. [ ] **Review the JavaScript development dependency updates — [PR #37](https://github.com/janilahti/renyyt/pull/37).**
+   Assess Playwright, ESLint and globals updates, resolve CI findings, align
+   Playwright with the digest-pinned visual renderer, and review any genuine
+   baseline changes while retaining strict comparisons.
+7. [ ] **Assess the Python container update — [PR #38](https://github.com/janilahti/renyyt/pull/38).**
+   Evaluate the proposed Python 3.14-to-3.15 base-image change. If adopted, align
+   the container, current-Python CI/build/release tooling and documentation,
+   preserving the Python 3.8 compatibility requirement unless separately changed.
+8. [ ] **Owner: confirm Dependabot security updates.** Verify the separate
+   automatic security-update setting. Dependency alerts and version updates have
+   been enabled; the administrative API for this setting returned HTTP 403 at the
+   recorded 2026-11-07 check, so the toggle still needs owner confirmation.
+9. [ ] **Continue Windows/macOS packaging decisions — [PR #31](https://github.com/janilahti/renyyt/pull/31).**
+   Keep the investigation PR open as agreed and update it when findings change.
+   Review Windows MSI/MSIX and macOS PKG/optional DMG choices, Python bundling,
+   installation, updates, safe removal/purge, signing/notarisation,
+   reproducibility and platform CI before deciding on installer implementation.
+10. [ ] **Native mobile applications and home-screen widgets.** Use the
+    [mobile investigation](MOBILE.md) as the starting point. Agree initial
+    device/OS targets, distribution/signing and the locked-device credential
+    policy before a prototype. Then validate a bounded Android-first prototype
+    with a shared minimal snapshot, visible freshness, a widget and optional
+    local reminders. Prove background behaviour on real devices before expanding
+    to iOS/WidgetKit or store distribution.
+11. [ ] **Real Safari/iOS integration checks.** Check PWA installation,
+    calendar export/sharing, offline use and push delivery on actual devices.
+    Automated Playwright WebKit coverage is already in place; it does not verify
+    operating-system integration on shipping Safari/iOS devices.
+12. [ ] **Prepare the next release when requested.** Collect the changes since
+    1.0.2, update VERSION/CHANGELOG and release notes, run the applicable complete
+    checks and publish the existing tar.gz, ZIP, deb/rpm and OCI/GHCR formats.
+    The release date and execution remain a separate decision; the default next
+    version is 1.0.3 unless a different version is explicitly agreed.
 
 ## Completed quality gates
 
@@ -28,14 +92,13 @@ Screenshot languages remain Finnish and Arabic; other languages have functional 
 - [x] Implement system-Python deb/all and rpm/noarch base packages for Debian/Ubuntu, Fedora and RHEL 9+ families.
 - [x] Separate ordinary removal (retain settings/data) from explicit purge, with systemd integration and reproducible builds.
 - [x] Suggest `python3-pywebpush` directly in deb/rpm metadata and document repository checks, isolated-venv fallback, VAPID keys and internal scheduling.
-- [ ] Investigate Windows MSI/MSIX and macOS `.pkg`; consider `.dmg` if useful.
 - [x] Linux packages rely on distribution Python 3.8+; no pip or bundled interpreter.
-- [ ] Decide Python bundling for Windows/macOS.
-- [ ] Assess Windows/macOS installation, updates, removal, signing and reproducibility.
 - [x] Implement signed APT/DNF repositories on the project GitHub Pages site, release integration, weekly renewal and authenticated client tests.
 - [x] Complete owner-only signing-secret and Pages setup; first public deployment and maintainer APT installation verified.
 - [x] Retain published deb/rpm files byte for byte, authenticate previous state, sign only new RPMs and test append/refresh/replacement behavior.
 - [x] Agree first targets, remove/purge semantics and base-only scope with the maintainer.
+
+Windows/macOS follow-up is tracked in the open worklist above.
 
 Source archives (tar.gz/ZIP), a Python package and native Linux packages are implemented.
 Distribution lifecycle checks gate deb/rpm release assets; Windows/macOS installers remain unimplemented.
@@ -54,9 +117,8 @@ with native credential storage/fetching and a Kotlin/Glance widget; iOS needs a
 separate SwiftUI/WidgetKit extension. This is a recommendation, not an implemented
 or production-approved app.
 
-- [ ] Agree the first device/OS targets, signing/distribution and locked-device credential policy before a prototype.
-- [ ] Validate a bounded Android prototype, including a shared minimal snapshot, visible freshness and optional local reminders.
-- [ ] Prove background behavior on real devices before expanding to iOS/store distribution.
+
+Prototype decisions and device validation are tracked in the open worklist above.
 
 The current PWA and Web Push reminders are implemented; native apps and widgets are not.
 Periodic Background Sync may improve freshness but must never be the only reminder mechanism.
@@ -73,7 +135,6 @@ would also require persistent shared storage beyond the current local SQLite imp
 
 - [x] Configure weekly Dependabot version updates for Python/npm/Actions/Docker and document security-alert activation and review requirements.
 - [x] Verify dependency graph and enabled Dependabot alerts; zero open alerts at the 2026-11-07 check.
-- [ ] Owner: confirm Dependabot security updates; reading/enabling that separate toggle still returns HTTP 403 to the integration (2026-11-07).
 
 - [x] Handle Dependabot-only configuration through lightweight YAML/documentation CI without UI/browser/visual tests; mixed changes remain conservative.
 
